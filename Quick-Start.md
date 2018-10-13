@@ -165,7 +165,7 @@ class Annotated {
 A bundle contains methods for retrieving and formatting which return either `Optional<String>` or nullable `String`s.
 The following example illustrates the retrieval and formatting of messages given the contens of `messages_en.yml`.
 
-Contents of `messages_en.yml`
+Contents of `messages_en.yml`:
 ```YAML
 path:
     to:
@@ -173,6 +173,7 @@ path:
         array: ["array {0}"]
 ```
 
+Retrieval and formatting of messages
 ```Java
 import com.karuslabs.lingua.franca.Bundle;
         
