@@ -1,12 +1,8 @@
-### 1. Prerequisites
-Lingua Franca requires Java 10 and above. 
-
-***
-### 2. Adding Lingua Franca as a dependency
+### 1. Adding Lingua Franca as a dependency
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/lingua-franca-releases/com/karuslabs/lingua-franca/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/lingua-franca-releases/)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/lingua-franca-nightly/com/karuslabs/lingua-franca/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/lingua-franca-nightly/)
 
-#### 2.1. Maven
+#### 1.1. Maven
 ```XML
 
 <!-- Release Builds -->
@@ -49,7 +45,7 @@ Lingua Franca requires Java 10 and above.
 </build>
 ```
 
-#### 2.2. Gradle
+#### 1.2. Gradle
 ```
 repositories {
     maven {url "https://repo.karuslabs.com/repository/lingua-franca-releases/"}
@@ -58,3 +54,6 @@ repositories {
 
 compile "com.karuslabs:lingua-franca:1.0.0"
 ```
+***
+### 2. Registering bundles
+
