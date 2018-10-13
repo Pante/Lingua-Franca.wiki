@@ -55,10 +55,11 @@ repositories {
 compile "com.karuslabs:lingua-franca:1.0.0"
 ```
 ***
+
 ### 2. Registering bundle sources
 A`Bundler` contains a source registry from which bundles are loaded. Each source is bound to either a base bundle name or the global namespace.
 
-The following examples illustrate the registration process manually and using annotations respectively. Both examples assume locale files with the base name, `messages` can be found in `src/main/resources/translations` folder.
+The following examples illustrate the manual registration process and using annotations respectively. Both examples assume locale files with the base name, `messages` can be found in `src/main/resources/translations` folder.
 
 #### 2.1. Manual registration
 ```Java
@@ -114,6 +115,44 @@ class Namespaced {
     void register_to_messages_namespace() {
         Bundler bundler = Bundler.bundler();
         bundler.loader().add(this);
+    }
+    
+}
+```
+***
+
+### 3. Obtaining a bundle
+The base name and locale of the bundle is necessary to obtain it from a `Bundler`. If the bundle for a locale is not found, the most similar bundle is returned instead.
+
+The following examples illustrate the manual obtainment process and using annotations respectively. Both examples assume the file `messages_en.yml` exists while the file `messages_en_GB.yml` does not.
+
+#### 3.1. Manual obtainment
+```Java
+import com.karuslabs.lingua.franca.Bundle;
+import com.karuslabs.lingua.franca.Bundler;
+
+class Manual {
+    
+    void obtain() {
+        Bundler bundler = Bundler.bundler();
+        Bundle bundle = bundler.load("messages", Locale.UK); // Returns messages_en.yml
+    }
+    
+}
+```
+
+#### 3.2. Using annotations
+```Java
+import com.karuslabs.lingua.franca.Bundle;
+import com.karuslabs.lingua.franca.Bundler;
+import com.karuslabs.lingua.franca.annotations.Namespace
+
+@Namespace("messages")
+class Annotated {
+    
+    void obtain() {
+        Bundler bundler = Bundler.bundler();
+        Bundle bundle = bundler.load(this, Locale.UK); // Returns messages_en.yml
     }
     
 }
