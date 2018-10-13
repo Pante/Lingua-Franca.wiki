@@ -1,7 +1,9 @@
 ### 1. Adding Lingua Franca as a dependency
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/lingua-franca-releases/com/karuslabs/lingua-franca/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/lingua-franca-releases/)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/lingua-franca-nightly/com/karuslabs/lingua-franca/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/lingua-franca-nightly/)
-
+<br>
+<br>
+**Lingua-Franca requires Java 10 and above.**
 #### 1.1. Maven
 ```XML
 
@@ -21,7 +23,7 @@
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>lingua-franca</artifactId>
-      <version>1.0.0-SNAPSHOT</version>
+      <version>1.0.0</version>
   </dependency>
 </dependencies>
 
@@ -30,7 +32,7 @@
     <plugin>
         <groupId>com.karuslabs</groupId>
         <artifactId>lingua-maven-plugin</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>1.0.0</version>
         <executions>
             <execution>
                 <goals>
@@ -190,7 +192,6 @@ String[] array = bundle.messagesIfPresent("path.to.array"); // {"array{0}"}
 Optional<String[]> array = bundle.messages("path.to.array"); // {"array{0}"}
 ```
 ***
-
 ### 5. Generating locale files
 Placeholder locale files can be generated at compile-time and runtime using the `@Embedded` and `@Platform` annotations respectively. The `@Embedded` annotation requires a build tool plugin to detect and generate the locale files during compilation. Generation of the locale files using Maven is supported via the Lingua Maven Plugin using the `lingua-maven-plugin:generate goal`. 
 
@@ -225,3 +226,5 @@ class CompileTime {
 }
 ```
 
+### 6. Further Information
+For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.0/lingua-franca/apidocs/overview-summary.html) or [example project](https://github.com/Pante/Lingua-Franca/tree/stable/lingua-example).
