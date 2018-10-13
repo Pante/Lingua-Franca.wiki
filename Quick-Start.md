@@ -228,4 +228,4 @@ class CompileTime {
 ***
 
 ### 6. Further Information
-For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.0/lingua-franca/apidocs/overview-summary.html) or [example project](https://github.com/Pante/Lingua-Franca/tree/stable/lingua-example).
+For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.0/lingua-franca/apidocs/overview-summary.html) and [example project](https://github.com/Pante/Lingua-Franca/tree/stable/lingua-example).
