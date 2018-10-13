@@ -1,7 +1,7 @@
 <ul>
   <li><a href = "https://github.com/Pante/Lingua-Franca/wiki">Home</a>
   <li><a href = "https://github.com/Pante/Lingua-Franca/wiki/quick-start">Quick Start</a>
-  <li><a href = "https://github.com/Pante/Lingua-Franca/wiki/guide">Hitchhiker's Guide</a>
+  <li><a href = "https://github.com/Pante/Lingua-Franca/wiki/guide">Guide</a>
   <ul>
     <li><a href = "https://github.com/Pante/Lingua-Franca/wiki/guide#the-bundler">The Bundler</a>
     <li><a href = "https://github.com/Pante/Lingua-Franca/wiki/guide#annotations">Annotations</a>
