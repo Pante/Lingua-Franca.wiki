@@ -55,5 +55,66 @@ repositories {
 compile "com.karuslabs:lingua-franca:1.0.0"
 ```
 ***
-### 2. Registering bundles
+### 2. Registering bundle sources
+A`Bundler` contains a source registry from which bundles are loaded. Each source is bound to either a base bundle name or the global namespace.
 
+The following examples illustrate the registration process manually and using annotations respectively. Both examples assume locale files with the base name, `messages` can be found in `src/main/resources/translations` folder.
+
+#### 2.1. Manual registration
+```Java
+import com.karuslabs.lingua.franca.Bundler;
+import com.karuslabs.lingua.franca.sources.Source;
+import com.karuslabs.lingua.franca.sources.ClassLoaderSource;
+
+
+class Global {
+    
+    Source source = new ClassLoaderSource("translations");
+    
+    void register_to_global_namespace() {
+        Bundler bundler = Bundler.bundler();
+        bundler.loader().add(source);
+    }
+    
+}
+
+class Namespaced {
+    
+    Source source = new ClassLoaderSource("translations");
+    
+    void register_to_messages_namespace() {
+        Bundler bundler = Bundler.bundler();
+        bundler.loader().add("messages", source);
+    }
+    
+}
+```
+
+#### 2.2. Using Annotations
+```Java
+import com.karuslabs.lingua.franca.Bundler;
+import com.karuslabs.lingua.franca.annotations.Namespace;
+import com.karuslabs.lingua.franca.annotations.ClassLoaderSources;
+
+
+@ClassLoaderSources({"translations"})
+class Global {
+    
+    void register_to_global_namespace() {
+        Bundler bundler = Bundler.bundler();
+        bundler.loader().add(this);
+    }
+    
+}
+
+@Namespace("messages")
+@ClassLoaderSources({"translations"})
+class Namespaced {
+    
+    void register_to_messages_namespace() {
+        Bundler bundler = Bundler.bundler();
+        bundler.loader().add(this);
+    }
+    
+}
+```
