@@ -173,7 +173,7 @@ path:
         array: ["array {0}"]
 ```
 
-Retrieval and formatting of messages
+Retrieval and formatting of messages:
 ```Java
 import com.karuslabs.lingua.franca.Bundle;
         
