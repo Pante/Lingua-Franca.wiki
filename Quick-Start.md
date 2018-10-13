@@ -157,3 +157,36 @@ class Annotated {
     
 }
 ```
+***
+
+### 4. Retrieving and formatting messages
+A bundle contains methods for retrieving and formatting which return either `Optional<String>` or nullable `String`s.
+The following example illustrates the retrieval and formatting of messages given the contens of `messages_en.yml`.
+
+Contents of `messages_en.yml`
+```YAML
+path:
+    to:
+        value: "value {0}"
+        array: ["array {0}"]
+```
+
+```Java
+import com.karuslabs.lingua.franca.Bundle;
+        
+String value = bundle.find("path.to.value"); // "value {0}"
+String formatted = bundle.find("path.to.value", "formatted"); // "value formatted"
+
+String value = bundle.find("path.to.array[0]"); // "array {0}"
+String formatted = bundle.find("path.to.array[0]", "formatted"); // "value formatted"
+
+Optional<String> value = bundle.get("path.to.value") // "value {0}"
+Optional<String> formatted = bundle.get("path.to.value", "formatted"); // "value formatted"
+
+Optional<String> value = bundle.get("path.to.array[0]"); // "array {0}"
+Optional<String> formatted = bundle.get("path.to.array[0]", "formatted"); // "value formatted"
+
+String[] array = bundle.messagesIfPresent("path.to.array"); // {"value {0}"}
+Optional<String[]> array = bundle.messages("path.to.array"); // {"value {0}"}
+```
+
