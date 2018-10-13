@@ -186,7 +186,42 @@ Optional<String> formatted = bundle.get("path.to.value", "formatted"); // "value
 Optional<String> value = bundle.get("path.to.array[0]"); // "array {0}"
 Optional<String> formatted = bundle.get("path.to.array[0]", "formatted"); // "value formatted"
 
-String[] array = bundle.messagesIfPresent("path.to.array"); // {"value {0}"}
-Optional<String[]> array = bundle.messages("path.to.array"); // {"value {0}"}
+String[] array = bundle.messagesIfPresent("path.to.array"); // {"array{0}"}
+Optional<String[]> array = bundle.messages("path.to.array"); // {"array{0}"}
+```
+***
+
+### 5. Generating locale files
+Placeholder locale files can be generated at compile-time and runtime using the `@Embedded` and `@Platform` annotations respectively. The `@Embedded` annotation requires a build tool plugin to detect and generate the locale files during compilation. Generation of the locale files using Maven is supported via the Lingua Maven Plugin using the `lingua-maven-plugin:generate goal`. 
+
+The following examples illustrate the generation of locale files at runtime and compile-time respectively. Both examples assume the file `messages.yml` exists in the `src/main/resources/translations` folder.
+
+#### 5.1. Runtime generation
+The following example generates `messages_en_GB.yml` in the folder in which the JAR is located.
+```Java
+import com.karuslabs.lingua.franca.template.Templates;
+import com.karuslabs.lingua.franca.template.annotations.In;
+import com.karuslabs.lingua.franca.template.annotations.Platform;
+
+@Platform(template = @In(embedded = "translations/message.yml"), locales = {"en_GB"}, destination = "./")
+class Runtime {
+    
+    void generate() {
+        Templates.fromPlatforms(this);
+    }
+    
+}
+```
+
+#### 5.2. Compile-time generation
+The following example generates `messages_en_GB.yml` in `src/main/resources/translations`. It requires a build tool plugin, i.e. Lingua-Maven-Plugin to generate the file.
+```Java
+import com.karuslabs.lingua.franca.template.Templates;
+import com.karuslabs.lingua.franca.template.annotations.Embedded;
+
+@Embedded(template = "translations/messages.yml", locales = {"NL"}, destination = "translations")
+class CompileTime {
+    
+}
 ```
 
