@@ -194,7 +194,7 @@ Optional<String[]> array = bundle.messages("path.to.array"); // {"array{0}"}
 ```
 ***
 ### 5. Generating locale files
-Placeholder locale files can be generated at compile-time and runtime using the `@Embedded` and `@Platform` annotations respectively. The `@Embedded` annotation requires a build tool plugin to detect and generate the locale files during compilation. Generation of the locale files using Maven is supported via the Lingua Maven Plugin using the `lingua-maven-plugin:generate goal`. 
+Placeholder locale files can be generated at compile-time and runtime using the `@Embedded` and `@Platform` annotations respectively. The `@Embedded` annotation requires a build tool plugin to detect and generate the locale files during compilation. Generation of the locale files using Maven is supported via the Lingua Maven Plugin using the `lingua-maven-plugin:generate` goal. 
 
 The following examples illustrate the generation of locale files at runtime and compile-time respectively. Both examples assume the file `messages.yml` exists in the `src/main/resources/translations` folder.
 
@@ -221,7 +221,7 @@ The following example generates `messages_en_GB.yml` in `src/main/resources/tran
 import com.karuslabs.lingua.franca.template.Templates;
 import com.karuslabs.lingua.franca.template.annotations.Embedded;
 
-@Embedded(template = "translations/messages.yml", locales = {"NL"}, destination = "translations")
+@Embedded(template = "translations/messages.yml", locales = {"en_GB"}, destination = "translations")
 class CompileTime {
     
 }
