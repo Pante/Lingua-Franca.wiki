@@ -3,7 +3,7 @@
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/lingua-franca-nightly/com/karuslabs/lingua-franca/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/lingua-franca-nightly/)
 <br>
 <br>
-**Lingua-Franca requires Java 10 and above.**
+**Lingua Franca 1.0.2 and above requires Java 11; prior versions require Java 10.**
 #### 1.1. Maven
 ```XML
 
@@ -23,7 +23,7 @@
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>lingua-franca</artifactId>
-      <version>1.0.1</version>
+      <version>1.0.2</version>
   </dependency>
 </dependencies>
 
@@ -32,7 +32,7 @@
     <plugin>
         <groupId>com.karuslabs</groupId>
         <artifactId>lingua-maven-plugin</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
         <executions>
             <execution>
                 <goals>
@@ -54,7 +54,7 @@ repositories {
     maven {url "https://repo.karuslabs.com/repository/lingua-franca-snapshots/"}
 }
 
-compile "com.karuslabs:lingua-franca:1.0.1"
+compile "com.karuslabs:lingua-franca:1.0.2"
 ```
 ***
 
@@ -229,4 +229,4 @@ class CompileTime {
 ***
 
 ### 6. Further Information
-For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.1/lingua-franca/apidocs/overview-summary.html) and [example project](https://github.com/Pante/Lingua-Franca/tree/stable/lingua-example).
+For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.2/lingua-franca/apidocs/overview-summary.html) and [example project](https://github.com/Pante/Lingua-Franca/tree/stable/lingua-example).
