@@ -8,7 +8,7 @@ The following example illustrates the configuration of the resources folder for 
     <plugin>
         <groupId>com.karuslabs</groupId>
         <artifactId>lingua-maven-plugin</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
         <configuration>
             <!-- Denotes a custom resources folder -->
             <resources>${project.dir}/path/to/folder</resources> 
@@ -28,4 +28,4 @@ The following example illustrates the configuration of the resources folder for 
 ```
 
 ### Futher information
-For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.1/lingua-maven-plugin/apidocs/overview-summary.html)
+For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.2/lingua-maven-plugin/apidocs/overview-summary.html)
