@@ -23,7 +23,7 @@
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>lingua-franca</artifactId>
-      <version>1.0.2</version>
+      <version>1.0.4</version>
   </dependency>
 </dependencies>
 
@@ -32,7 +32,7 @@
     <plugin>
         <groupId>com.karuslabs</groupId>
         <artifactId>lingua-maven-plugin</artifactId>
-        <version>1.0.2</version>
+        <version>1.0.4</version>
         <executions>
             <execution>
                 <goals>
@@ -54,7 +54,7 @@ repositories {
     maven {url "https://repo.karuslabs.com/repository/lingua-franca-snapshots/"}
 }
 
-compile "com.karuslabs:lingua-franca:1.0.2"
+compile "com.karuslabs:lingua-franca:1.0.4"
 ```
 ***
 
@@ -229,4 +229,4 @@ class CompileTime {
 ***
 
 ### 6. Further Information
-For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.2/lingua-franca/apidocs/overview-summary.html) and [example project](https://github.com/Pante/Lingua-Franca/tree/stable/lingua-example).
+For more information, please refer to the [Javadoc](https://repo.karuslabs.com/repository/lingua-franca-project/1.0.4/lingua-franca/apidocs/overview-summary.html) and [example project](https://github.com/Pante/Lingua-Franca/tree/stable/lingua-example).
